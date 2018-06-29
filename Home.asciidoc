@@ -1,0 +1,28 @@
+import pandas as pd
+
+#df1 = pd.read_excel('1.US_Fare_Dmd_1996_2000.xlsx')
+#df2 = pd.read_excel('2.US_Fare_Dmd_2001_2005.xlsx') 
+#df3 = pd.read_excel('3.US_Fare_Dmd_2006_2010.xlsx')
+df4 = pd.read_excel('4.US_Fare_Dmd_2011_2014.xlsx') 
+dist = pd.read_excel('2011_2014_Markets.xlsx') 
+LCC = pd.read_excel('LCC_List.xlsx')
+
+LC = LCC.drop(LCC.columns[1:9],axis=1)
+LC['AirlineType']='LCC'
+
+Distance = dist[['citymarketid_1','citymarketid_2','distance']].drop_duplicates()
+
+dfdist = pd.merge(df4, Distance, how='left',left_on=['City1ID','City2ID'], right_on=['citymarketid_1','citymarketid_2'])
+
+dfdist.to_excel('dfdist.xlsx')
+#Distance.to_excel('distt.xlsx')
+
+#Data = df1.append(df2).append(df3).append(df4)
+
+
+#df = pd.merge(df4,LC,how='left',left_on='Airline',right_on='Airline')
+#df['AirlineType'].fillna('non-LCC',inplace=True)
+
+
+
+#df.to_excel('exit.xlsx')
